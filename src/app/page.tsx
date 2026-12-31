@@ -11,6 +11,8 @@ import {
   Sparkles,
   Upload,
   Video,
+  Volume2,
+  VolumeX,
   Wand2,
 } from "lucide-react";
 import {
@@ -52,7 +54,10 @@ async function compressPhoto(file: File): Promise<string> {
 
 export default function HomePage() {
   const fileRef = useRef<HTMLInputElement>(null);
+  const demoVideoRef = useRef<HTMLVideoElement>(null);
   const [photoDataUrl, setPhotoDataUrl] = useState<string | null>(null);
+  const [demoSlider, setDemoSlider] = useState(50);
+  const [demoMuted, setDemoMuted] = useState(true);
   const [sliderPos, setSliderPos] = useState(50);
   const [includeBump, setIncludeBump] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -161,6 +166,111 @@ export default function HomePage() {
             pronto pra mandar no WhatsApp da família.
           </p>
         </div>
+
+        {/* Live Working Examples: Video + Interactive Before/After */}
+        <section className="mx-auto mt-8 grid max-w-4xl gap-5 md:grid-cols-2">
+          {/* Working Auto-Play Example Video */}
+          <div className="rounded-3xl border border-white/10 bg-stone-900/70 p-4 shadow-xl">
+            <div className="mb-3 flex items-center justify-between">
+              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                <Video className="h-4 w-4" />
+                Exemplo em vídeo
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  const next = !demoMuted;
+                  setDemoMuted(next);
+                  if (demoVideoRef.current) {
+                    demoVideoRef.current.muted = next;
+                  }
+                }}
+                className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-white/20"
+              >
+                {demoMuted ? (
+                  <>
+                    <VolumeX className="h-3.5 w-3.5" />
+                    Ativar som
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="h-3.5 w-3.5 text-emerald-400" />
+                    Som ligado
+                  </>
+                )}
+              </button>
+            </div>
+            <div className="relative aspect-[9/16] max-h-[420px] w-full overflow-hidden rounded-2xl border border-white/10 bg-black">
+              <video
+                ref={demoVideoRef}
+                src="/demo-reviva.mp4"
+                autoPlay
+                loop
+                muted={demoMuted}
+                playsInline
+                controls
+                className="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+
+          {/* Interactive Before / After Example */}
+          <div className="flex flex-col justify-between rounded-3xl border border-white/10 bg-stone-900/70 p-4 shadow-xl">
+            <div className="mb-3 flex items-center justify-between">
+              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-400">
+                <Wand2 className="h-4 w-4" />
+                Antes &amp; Depois (arraste)
+              </span>
+              <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-300">
+                2x Alta Definição
+              </span>
+            </div>
+            <div className="relative aspect-[4/5] max-h-[420px] w-full overflow-hidden rounded-2xl border border-white/10 bg-black">
+              <img
+                src="/demo-couple.jpg"
+                alt="Exemplo restaurado em HD"
+                className="h-full w-full object-cover"
+                style={{ filter: "contrast(1.12) saturate(1.18) brightness(1.04)" }}
+              />
+              <div
+                className="absolute inset-0 overflow-hidden"
+                style={{ width: `${demoSlider}%` }}
+              >
+                <img
+                  src="/demo-couple.jpg"
+                  alt="Exemplo foto antiga"
+                  className="h-full w-full max-w-none object-cover"
+                  style={{
+                    width: "100%",
+                    filter: "sepia(0.85) contrast(0.82) brightness(0.9) blur(2.5px)",
+                  }}
+                />
+              </div>
+              <div
+                className="pointer-events-none absolute inset-y-0 w-0.5 bg-amber-300 shadow"
+                style={{ left: `${demoSlider}%` }}
+              />
+              <span className="absolute left-3 top-3 rounded-full bg-black/75 px-2.5 py-1 text-[10px] font-extrabold uppercase text-stone-300">
+                Antes
+              </span>
+              <span className="absolute right-3 top-3 rounded-full bg-emerald-600/90 px-2.5 py-1 text-[10px] font-extrabold uppercase text-white">
+                Depois (HD)
+              </span>
+              <input
+                type="range"
+                min={5}
+                max={95}
+                value={demoSlider}
+                onChange={(e) => setDemoSlider(Number(e.target.value))}
+                aria-label="Arraste para comparar exemplo antes e depois"
+                className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+              />
+            </div>
+            <p className="mt-2.5 text-center text-[11px] font-semibold text-stone-400">
+              👆 Arraste o dedo na foto para ver a restauração instantânea
+            </p>
+          </div>
+        </section>
 
         {/* Main Card */}
         <section
