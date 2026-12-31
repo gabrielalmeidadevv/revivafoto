@@ -152,22 +152,15 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#0C0A09] pb-24 text-stone-100 sm:pb-12">
-      {/* Top Promo Bar */}
-      <div className="border-b border-amber-500/20 bg-gradient-to-r from-amber-500/15 via-rose-500/15 to-amber-500/15 px-4 py-2 text-center text-xs font-bold text-amber-200">
-        ✨ Sem assinatura • Pagamento único: De{" "}
-        <span className="line-through opacity-60">{MAIN_ORIGINAL_PRICE_LABEL}</span> por{" "}
-        <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-emerald-300">
-          {formatPriceBRL(MAIN_PRICE_CENTS)} no Pix
-        </span>
-      </div>
-
       {/* Header */}
-      <header className="sticky top-0 z-30 border-b border-white/5 bg-[#0C0A09]/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0C0A09]/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5">
-          <div className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-rose-500 text-stone-950 shadow-lg">
-              <Heart className="h-5 w-5 fill-current" />
-            </div>
+          <div className="flex items-center gap-2.5">
+            <img
+              src="/logo.jpg"
+              alt="RevivaFoto"
+              className="h-10 w-10 rounded-xl object-cover shadow-lg ring-1 ring-amber-400/35"
+            />
             <span className="text-lg font-extrabold tracking-tight text-white">
               Reviva<span className="text-amber-300">Foto</span>
             </span>
@@ -215,14 +208,27 @@ export default function HomePage() {
         >
           {/* Left: Direct 1-Click Upload & Pix Card */}
           <div className="rounded-3xl border border-amber-400/25 bg-stone-900/90 p-5 shadow-2xl sm:p-6 lg:col-span-7">
-            <div className="mb-4 flex items-center justify-between">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-amber-300">
-                Passo único • Pronto em 60s
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-1 text-[11px] font-extrabold text-emerald-300">
-                <Clock className="h-3 w-3" />
-                Entrega imediata
-              </span>
+            {/* Bright, High-Contrast Offer Card */}
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-amber-300/80 bg-gradient-to-r from-amber-50 via-white to-emerald-50 px-4 py-3.5 text-stone-900 shadow-lg">
+              <div>
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/25 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-900">
+                  ✨ Oferta Especial • Sem Assinatura
+                </span>
+                <p className="mt-1 text-xs font-bold text-stone-600">
+                  Foto 2x HD + Vídeo Sorrindo MP4 (pagamento único)
+                </p>
+              </div>
+              <div className="text-right">
+                <p className="text-[11px] font-bold text-stone-400 line-through">
+                  {MAIN_ORIGINAL_PRICE_LABEL}
+                </p>
+                <p className="text-2xl font-black leading-none text-emerald-600">
+                  {formatPriceBRL(MAIN_PRICE_CENTS)}
+                  <span className="ml-1 text-xs font-extrabold text-emerald-700">
+                    Pix
+                  </span>
+                </p>
+              </div>
             </div>
 
             <input

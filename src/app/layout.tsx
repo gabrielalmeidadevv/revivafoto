@@ -21,6 +21,10 @@ export const metadata: Metadata = {
   title: "RevivaFoto | Restaure Fotos Antigas em HD + Vídeo Animado",
   description:
     "Restaure fotos antigas, borradas ou rasgadas em Alta Definição e crie um vídeo emocionante de quem você ama sorrindo de novo. Sem assinatura — só R$ 29,90 no Pix.",
+  icons: {
+    icon: "/logo.jpg",
+    apple: "/logo.jpg",
+  },
 };
 
 export default function RootLayout({
