@@ -4,11 +4,13 @@ import { useRef, useState } from "react";
 import {
   ArrowRight,
   CheckCircle2,
+  Clock,
   Heart,
   Loader2,
   Lock,
   ShieldCheck,
   Sparkles,
+  Star,
   Upload,
   Video,
   Volume2,
@@ -51,6 +53,43 @@ async function compressPhoto(file: File): Promise<string> {
     img.src = url;
   });
 }
+
+const TESTIMONIALS = [
+  {
+    name: "Fernanda S.",
+    city: "São Paulo, SP",
+    text: "Mostrei pra minha mãe o vídeo do meu avô sorrindo de uma foto de 1984. Ela chorou de emoção na hora.",
+  },
+  {
+    name: "Carlos Eduardo",
+    city: "Belo Horizonte, MG",
+    text: "Tirei foto com o celular de uma foto rasgada dos meus pais. Ficou nítida parecendo câmera profissional!",
+  },
+  {
+    name: "Juliana M.",
+    city: "Salvador, BA",
+    text: "Paguei no Pix, em menos de 1 minuto já baixei a foto HD e o vídeo no celular. Sem assinatura chata.",
+  },
+];
+
+const FAQS = [
+  {
+    q: "Tem mensalidade ou assinatura escondida?",
+    a: "Não! Você paga uma única vez (R$ 29,90 no Pix ou Cartão) e baixa sua foto em Alta Definição + vídeo MP4 para sempre.",
+  },
+  {
+    q: "Posso tirar foto de uma foto antiga de papel com o celular?",
+    a: "Sim! Mesmo fotos tiradas de álbuns antigos, amareladas, borradas ou em preto e branco funcionam perfeitamente.",
+  },
+  {
+    q: "Quanto tempo demora para ficar pronto?",
+    a: "Assim que o Pix confirma (na hora), nossa IA processa e entrega sua foto 2x HD e o vídeo animado em cerca de 30 a 60 segundos.",
+  },
+  {
+    q: "E se eu não gostar do resultado?",
+    a: "Você tem garantia total de 7 dias pelo Código de Defesa do Consumidor.",
+  },
+];
 
 export default function HomePage() {
   const fileRef = useRef<HTMLInputElement>(null);
@@ -112,7 +151,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0C0A09] text-stone-100">
+    <div className="min-h-screen bg-[#0C0A09] pb-24 text-stone-100 sm:pb-12">
       {/* Top Promo Bar */}
       <div className="border-b border-amber-500/20 bg-gradient-to-r from-amber-500/15 via-rose-500/15 to-amber-500/15 px-4 py-2 text-center text-xs font-bold text-amber-200">
         ✨ Sem assinatura • Pagamento único: De{" "}
@@ -123,29 +162,31 @@ export default function HomePage() {
       </div>
 
       {/* Header */}
-      <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
-        <div className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-rose-500 text-stone-950 shadow-lg">
-            <Heart className="h-5 w-5 fill-current" />
+      <header className="sticky top-0 z-30 border-b border-white/5 bg-[#0C0A09]/85 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5">
+          <div className="flex items-center gap-2">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-rose-500 text-stone-950 shadow-lg">
+              <Heart className="h-5 w-5 fill-current" />
+            </div>
+            <span className="text-lg font-extrabold tracking-tight text-white">
+              Reviva<span className="text-amber-300">Foto</span>
+            </span>
           </div>
-          <span className="text-lg font-extrabold tracking-tight text-white">
-            Reviva<span className="text-amber-300">Foto</span>
-          </span>
+          <a
+            href="#restaurar"
+            className="rounded-full bg-emerald-600 px-4 py-2 text-xs font-black text-white shadow-lg shadow-emerald-600/25 transition hover:bg-emerald-500"
+          >
+            Restaurar agora →
+          </a>
         </div>
-        <a
-          href="#restaurar"
-          className="rounded-full bg-white/10 px-4 py-2 text-xs font-extrabold text-white transition hover:bg-white/20"
-        >
-          Restaurar agora
-        </a>
       </header>
 
-      {/* Hero + Instant Uploader */}
-      <main className="mx-auto max-w-5xl px-4 pb-20 pt-6">
+      <main className="mx-auto max-w-5xl px-4 pt-6 sm:pt-10">
+        {/* Hero Headline */}
         <div className="mx-auto max-w-2xl text-center">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1 text-xs font-bold text-amber-300">
             <Sparkles className="h-3.5 w-3.5" />
-            Restauração HD + Vídeo Sorrindo com IA
+            Restauração 2x HD + Vídeo Sorrindo com IA
           </div>
 
           <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
@@ -156,25 +197,198 @@ export default function HomePage() {
             >
               sorrir de novo
             </span>{" "}
-            em segundos
+            em 1 minuto
           </h1>
 
-          <p className="mt-4 text-sm leading-relaxed text-stone-300 sm:text-base">
-            Envie aquela foto antiga, borrada ou desbotada dos seus avós, pais ou
-            ente querido. Nossa IA restaura em <strong>Alta Definição</strong> e
-            gera um <strong>vídeo emocionante</strong> dela sorrindo e piscando —
-            pronto pra mandar no WhatsApp da família.
+          <p className="mt-3 text-sm leading-relaxed text-stone-300 sm:text-base">
+            Envie qualquer foto antiga, borrada ou de álbum de papel. Nossa IA
+            restaura em <strong>Alta Definição</strong> e cria um{" "}
+            <strong>vídeo realista</strong> da pessoa sorrindo e piscando —{" "}
+            <strong>sem assinatura</strong>.
           </p>
         </div>
 
-        {/* Live Working Examples: Video + Interactive Before/After */}
-        <section className="mx-auto mt-8 grid max-w-4xl gap-5 md:grid-cols-2">
-          {/* Working Auto-Play Example Video */}
-          <div className="rounded-3xl border border-white/10 bg-stone-900/70 p-4 shadow-xl">
+        {/* Direct-to-Action 2-Column Hero Grid: Upload First + Interactive Demo */}
+        <section
+          id="restaurar"
+          className="mt-8 grid items-start gap-6 lg:grid-cols-12"
+        >
+          {/* Left: Direct 1-Click Upload & Pix Card */}
+          <div className="rounded-3xl border border-amber-400/25 bg-stone-900/90 p-5 shadow-2xl sm:p-6 lg:col-span-7">
+            <div className="mb-4 flex items-center justify-between">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                Passo único • Pronto em 60s
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-1 text-[11px] font-extrabold text-emerald-300">
+                <Clock className="h-3 w-3" />
+                Entrega imediata
+              </span>
+            </div>
+
+            <input
+              ref={fileRef}
+              type="file"
+              accept="image/*"
+              onChange={handleFileChange}
+              className="hidden"
+            />
+
+            {!photoDataUrl ? (
+              <button
+                type="button"
+                onClick={() => fileRef.current?.click()}
+                className="group flex w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-amber-400/50 bg-stone-950/70 px-6 py-11 text-center transition hover:border-amber-400 hover:bg-stone-950"
+              >
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-400/15 text-amber-300 transition group-hover:scale-105">
+                  <Upload className="h-8 w-8" />
+                </div>
+                <p className="mt-4 text-lg font-extrabold text-white">
+                  Toque aqui para escolher a foto antiga
+                </p>
+                <p className="mt-1 text-xs text-stone-400">
+                  Pode ser foto de álbum tirada com o celular • JPG, PNG ou HEIC
+                </p>
+              </button>
+            ) : (
+              <div className="space-y-3">
+                <div className="relative aspect-[4/5] max-h-[400px] w-full overflow-hidden rounded-2xl border border-white/15 bg-black">
+                  <img
+                    src={photoDataUrl}
+                    alt="Prévia restaurada"
+                    className="h-full w-full object-cover"
+                    style={{
+                      filter: "contrast(1.12) saturate(1.18) brightness(1.04)",
+                    }}
+                  />
+                  <div
+                    className="absolute inset-0 overflow-hidden"
+                    style={{ width: `${sliderPos}%` }}
+                  >
+                    <img
+                      src={photoDataUrl}
+                      alt="Original"
+                      className="h-full w-full max-w-none object-cover"
+                      style={{
+                        width: "100%",
+                        filter: "sepia(0.35) contrast(0.9) blur(0.6px)",
+                      }}
+                    />
+                  </div>
+                  <div
+                    className="pointer-events-none absolute inset-y-0 w-0.5 bg-amber-300 shadow"
+                    style={{ left: `${sliderPos}%` }}
+                  />
+                  <span className="absolute left-3 top-3 rounded-full bg-black/75 px-2.5 py-1 text-[10px] font-extrabold uppercase text-stone-300">
+                    Sua foto
+                  </span>
+                  <span className="absolute right-3 top-3 rounded-full bg-emerald-600/90 px-2.5 py-1 text-[10px] font-extrabold uppercase text-white">
+                    Prévia HD
+                  </span>
+                  <input
+                    type="range"
+                    min={5}
+                    max={95}
+                    value={sliderPos}
+                    onChange={(e) => setSliderPos(Number(e.target.value))}
+                    aria-label="Comparar antes e depois"
+                    className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+                  />
+                </div>
+                <div className="flex items-center justify-between text-xs text-stone-400">
+                  <span>👆 Arraste na foto para comparar</span>
+                  <button
+                    type="button"
+                    onClick={() => fileRef.current?.click()}
+                    className="font-bold text-amber-300 hover:underline"
+                  >
+                    Trocar foto
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Included Deliverables */}
+            <div className="mt-4 grid grid-cols-2 gap-2.5 text-xs">
+              <div className="flex items-center gap-2 rounded-xl bg-white/5 p-3">
+                <Wand2 className="h-4 w-4 shrink-0 text-amber-300" />
+                <span className="font-semibold text-stone-200">
+                  Foto restaurada em 2x HD
+                </span>
+              </div>
+              <div className="flex items-center gap-2 rounded-xl bg-white/5 p-3">
+                <Video className="h-4 w-4 shrink-0 text-rose-400" />
+                <span className="font-semibold text-stone-200">
+                  Vídeo animado sorrindo
+                </span>
+              </div>
+            </div>
+
+            {/* Order Bump (+R$ 9,90) */}
+            <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-2xl border border-amber-400/35 bg-amber-400/10 p-3.5 transition hover:bg-amber-400/15">
+              <input
+                type="checkbox"
+                checked={includeBump}
+                onChange={(e) => setIncludeBump(e.target.checked)}
+                className="mt-1 h-4 w-4 accent-emerald-500"
+              />
+              <div className="text-xs">
+                <p className="font-extrabold text-amber-200">
+                  SIM! Levar Pack Família (+2 fotos extras em HD) por apenas{" "}
+                  {formatPriceBRL(BUMP_PRICE_CENTS)}
+                </p>
+                <p className="mt-0.5 text-stone-300">
+                  Economize 70% e restaure mais lembranças da família.
+                </p>
+              </div>
+            </label>
+
+            {error && (
+              <p className="mt-3 rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs font-bold text-red-300">
+                {error}
+              </p>
+            )}
+
+            {/* Main CTA */}
+            <button
+              type="button"
+              disabled={loading}
+              onClick={handleCheckout}
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#16A34A] px-6 py-4 text-base font-black text-white shadow-xl shadow-emerald-600/25 transition hover:bg-[#15803d] disabled:opacity-60"
+            >
+              {loading ? (
+                <>
+                  <Loader2 className="h-5 w-5 animate-spin" />
+                  Abrindo Pix seguro...
+                </>
+              ) : (
+                <>
+                  {photoDataUrl
+                    ? `Restaurar + Animar por ${formatPriceBRL(totalCents)} no Pix`
+                    : "Escolher foto para restaurar agora"}
+                  <ArrowRight className="h-5 w-5" />
+                </>
+              )}
+            </button>
+
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] font-semibold text-stone-400">
+              <span className="inline-flex items-center gap-1">
+                <Lock className="h-3 w-3 text-emerald-400" />
+                Pagamento único (sem mensalidade)
+              </span>
+              <span>•</span>
+              <span className="inline-flex items-center gap-1">
+                <ShieldCheck className="h-3 w-3 text-amber-300" />
+                Garantia de 7 dias
+              </span>
+            </div>
+          </div>
+
+          {/* Right: Live Auto-Playing Video Example */}
+          <div className="rounded-3xl border border-white/10 bg-stone-900/70 p-4 shadow-xl lg:col-span-5">
             <div className="mb-3 flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-300">
                 <Video className="h-4 w-4" />
-                Exemplo em vídeo
+                Veja como fica (ao vivo)
               </span>
               <button
                 type="button"
@@ -200,7 +414,7 @@ export default function HomePage() {
                 )}
               </button>
             </div>
-            <div className="relative aspect-[9/16] max-h-[420px] w-full overflow-hidden rounded-2xl border border-white/10 bg-black">
+            <div className="relative aspect-[9/16] max-h-[470px] w-full overflow-hidden rounded-2xl border border-white/10 bg-black">
               <video
                 ref={demoVideoRef}
                 src="/demo-reviva.mp4"
@@ -213,262 +427,170 @@ export default function HomePage() {
               />
             </div>
           </div>
+        </section>
 
-          {/* Interactive Before / After Example */}
-          <div className="flex flex-col justify-between rounded-3xl border border-white/10 bg-stone-900/70 p-4 shadow-xl">
-            <div className="mb-3 flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-400">
-                <Wand2 className="h-4 w-4" />
-                Antes &amp; Depois (arraste)
-              </span>
-              <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-300">
-                2x Alta Definição
-              </span>
-            </div>
-            <div className="relative aspect-[4/5] max-h-[420px] w-full overflow-hidden rounded-2xl border border-white/10 bg-black">
+        {/* Interactive Before / After Demo */}
+        <section className="mx-auto mt-12 max-w-2xl rounded-3xl border border-white/10 bg-stone-900/70 p-5 shadow-xl">
+          <div className="mb-3 flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-400">
+              <Wand2 className="h-4 w-4" />
+              Teste o Antes &amp; Depois (arraste)
+            </span>
+            <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-300">
+              2x Alta Definição
+            </span>
+          </div>
+          <div className="relative aspect-[4/5] max-h-[400px] w-full overflow-hidden rounded-2xl border border-white/10 bg-black">
+            <img
+              src="/demo-couple.jpg"
+              alt="Exemplo restaurado em HD"
+              className="h-full w-full object-cover"
+              style={{ filter: "contrast(1.12) saturate(1.18) brightness(1.04)" }}
+            />
+            <div
+              className="absolute inset-0 overflow-hidden"
+              style={{ width: `${demoSlider}%` }}
+            >
               <img
                 src="/demo-couple.jpg"
-                alt="Exemplo restaurado em HD"
-                className="h-full w-full object-cover"
-                style={{ filter: "contrast(1.12) saturate(1.18) brightness(1.04)" }}
-              />
-              <div
-                className="absolute inset-0 overflow-hidden"
-                style={{ width: `${demoSlider}%` }}
-              >
-                <img
-                  src="/demo-couple.jpg"
-                  alt="Exemplo foto antiga"
-                  className="h-full w-full max-w-none object-cover"
-                  style={{
-                    width: "100%",
-                    filter: "sepia(0.85) contrast(0.82) brightness(0.9) blur(2.5px)",
-                  }}
-                />
-              </div>
-              <div
-                className="pointer-events-none absolute inset-y-0 w-0.5 bg-amber-300 shadow"
-                style={{ left: `${demoSlider}%` }}
-              />
-              <span className="absolute left-3 top-3 rounded-full bg-black/75 px-2.5 py-1 text-[10px] font-extrabold uppercase text-stone-300">
-                Antes
-              </span>
-              <span className="absolute right-3 top-3 rounded-full bg-emerald-600/90 px-2.5 py-1 text-[10px] font-extrabold uppercase text-white">
-                Depois (HD)
-              </span>
-              <input
-                type="range"
-                min={5}
-                max={95}
-                value={demoSlider}
-                onChange={(e) => setDemoSlider(Number(e.target.value))}
-                aria-label="Arraste para comparar exemplo antes e depois"
-                className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+                alt="Exemplo foto antiga"
+                className="h-full w-full max-w-none object-cover"
+                style={{
+                  width: "100%",
+                  filter: "sepia(0.85) contrast(0.82) brightness(0.9) blur(2.5px)",
+                }}
               />
             </div>
-            <p className="mt-2.5 text-center text-[11px] font-semibold text-stone-400">
-              👆 Arraste o dedo na foto para ver a restauração instantânea
-            </p>
-          </div>
-        </section>
-
-        {/* Main Card */}
-        <section
-          id="restaurar"
-          className="mx-auto mt-8 max-w-xl rounded-3xl border border-white/10 bg-stone-900/80 p-5 shadow-2xl sm:p-7"
-        >
-          <input
-            ref={fileRef}
-            type="file"
-            accept="image/*"
-            onChange={handleFileChange}
-            className="hidden"
-          />
-
-          {!photoDataUrl ? (
-            <button
-              type="button"
-              onClick={() => fileRef.current?.click()}
-              className="group flex w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-amber-400/40 bg-stone-950/60 px-6 py-12 text-center transition hover:border-amber-400 hover:bg-stone-950"
-            >
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-400/15 text-amber-300 transition group-hover:scale-105">
-                <Upload className="h-8 w-8" />
-              </div>
-              <p className="mt-4 text-lg font-extrabold text-white">
-                Toque para escolher a foto antiga
-              </p>
-              <p className="mt-1 text-xs text-stone-400">
-                Pode ser foto de álbum fotografada com o celular • JPG, PNG ou HEIC
-              </p>
-            </button>
-          ) : (
-            <div className="space-y-4">
-              {/* Interactive Before/After Preview */}
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-white/15 bg-black">
-                {/* "Restored" preview layer (enhanced contrast/clarity simulation before AI) */}
-                <img
-                  src={photoDataUrl}
-                  alt="Prévia restaurada"
-                  className="h-full w-full object-cover"
-                  style={{ filter: "contrast(1.12) saturate(1.18) brightness(1.04)" }}
-                />
-                {/* "Before" layer clipped by slider */}
-                <div
-                  className="absolute inset-0 overflow-hidden"
-                  style={{ width: `${sliderPos}%` }}
-                >
-                  <img
-                    src={photoDataUrl}
-                    alt="Original"
-                    className="h-full w-full max-w-none object-cover"
-                    style={{
-                      width: "100%",
-                      filter: "sepia(0.35) contrast(0.9) blur(0.6px)",
-                    }}
-                  />
-                </div>
-                <div
-                  className="pointer-events-none absolute inset-y-0 w-0.5 bg-amber-300 shadow"
-                  style={{ left: `${sliderPos}%` }}
-                />
-                <span className="absolute left-3 top-3 rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-stone-300">
-                  Antes
-                </span>
-                <span className="absolute right-3 top-3 rounded-full bg-emerald-600/90 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white">
-                  Depois (IA HD)
-                </span>
-                <input
-                  type="range"
-                  min={5}
-                  max={95}
-                  value={sliderPos}
-                  onChange={(e) => setSliderPos(Number(e.target.value))}
-                  aria-label="Comparar antes e depois"
-                  className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
-                />
-              </div>
-
-              <div className="flex items-center justify-between text-xs text-stone-400">
-                <span>👆 Arraste na foto para comparar</span>
-                <button
-                  type="button"
-                  onClick={() => fileRef.current?.click()}
-                  className="font-bold text-amber-300 hover:underline"
-                >
-                  Trocar foto
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* Included Deliverables */}
-          <div className="mt-5 grid grid-cols-2 gap-2.5 text-xs">
-            <div className="flex items-center gap-2 rounded-xl bg-white/5 p-3">
-              <Wand2 className="h-4 w-4 shrink-0 text-amber-300" />
-              <span className="font-semibold text-stone-200">
-                Foto restaurada em 2x HD
-              </span>
-            </div>
-            <div className="flex items-center gap-2 rounded-xl bg-white/5 p-3">
-              <Video className="h-4 w-4 shrink-0 text-rose-400" />
-              <span className="font-semibold text-stone-200">
-                Vídeo animado sorrindo
-              </span>
-            </div>
-          </div>
-
-          {/* High-Converting Order Bump (+R$ 9,90) */}
-          <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-2xl border border-amber-400/35 bg-amber-400/10 p-3.5 transition hover:bg-amber-400/15">
-            <input
-              type="checkbox"
-              checked={includeBump}
-              onChange={(e) => setIncludeBump(e.target.checked)}
-              className="mt-1 h-4 w-4 accent-emerald-500"
-            />
-            <div className="text-xs">
-              <p className="font-extrabold text-amber-200">
-                SIM! Adicionar Pack Família (+2 fotos extras em HD) por apenas{" "}
-                {formatPriceBRL(BUMP_PRICE_CENTS)}
-              </p>
-              <p className="mt-0.5 text-stone-300">
-                Economize 70% levando créditos extras para restaurar mais fotos da
-                família.
-              </p>
-            </div>
-          </label>
-
-          {error && (
-            <p className="mt-3 rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs font-bold text-red-300">
-              {error}
-            </p>
-          )}
-
-          {/* Main CTA */}
-          <button
-            type="button"
-            disabled={loading}
-            onClick={handleCheckout}
-            className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#16A34A] px-6 py-4 text-base font-black text-white shadow-xl shadow-emerald-600/25 transition hover:bg-[#15803d] disabled:opacity-60"
-          >
-            {loading ? (
-              <>
-                <Loader2 className="h-5 w-5 animate-spin" />
-                Abrindo Pix seguro...
-              </>
-            ) : (
-              <>
-                {photoDataUrl
-                  ? `Restaurar + Animar por ${formatPriceBRL(totalCents)} no Pix`
-                  : "Escolher foto para restaurar agora"}
-                <ArrowRight className="h-5 w-5" />
-              </>
-            )}
-          </button>
-
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] font-semibold text-stone-400">
-            <span className="inline-flex items-center gap-1">
-              <Lock className="h-3 w-3 text-emerald-400" />
-              Pagamento único (sem mensalidade)
-            </span>
-            <span>•</span>
-            <span className="inline-flex items-center gap-1">
-              <ShieldCheck className="h-3 w-3 text-amber-300" />
-              Garantia de 7 dias
-            </span>
-          </div>
-        </section>
-
-        {/* Social Proof / Benefits */}
-        <section className="mx-auto mt-12 grid max-w-3xl gap-4 sm:grid-cols-3">
-          {[
-            {
-              title: "Entrega em 1 minuto",
-              desc: "Assim que o Pix confirma, nossa IA restaura e anima sua foto na hora.",
-            },
-            {
-              title: "Sem assinatura",
-              desc: "Você paga uma única vez e baixa a foto em HD + o vídeo MP4 pra sempre.",
-            },
-            {
-              title: "Emociona a família",
-              desc: "Pronto para compartilhar no grupo do WhatsApp e guardar de lembrança.",
-            },
-          ].map((item) => (
             <div
-              key={item.title}
-              className="rounded-2xl border border-white/10 bg-stone-900/50 p-4"
-            >
-              <CheckCircle2 className="h-5 w-5 text-emerald-400" />
-              <h3 className="mt-2 text-sm font-extrabold text-white">
-                {item.title}
-              </h3>
-              <p className="mt-1 text-xs leading-relaxed text-stone-400">
-                {item.desc}
-              </p>
-            </div>
-          ))}
+              className="pointer-events-none absolute inset-y-0 w-0.5 bg-amber-300 shadow"
+              style={{ left: `${demoSlider}%` }}
+            />
+            <span className="absolute left-3 top-3 rounded-full bg-black/75 px-2.5 py-1 text-[10px] font-extrabold uppercase text-stone-300">
+              Antes
+            </span>
+            <span className="absolute right-3 top-3 rounded-full bg-emerald-600/90 px-2.5 py-1 text-[10px] font-extrabold uppercase text-white">
+              Depois (HD)
+            </span>
+            <input
+              type="range"
+              min={5}
+              max={95}
+              value={demoSlider}
+              onChange={(e) => setDemoSlider(Number(e.target.value))}
+              aria-label="Arraste para comparar exemplo antes e depois"
+              className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+            />
+          </div>
+        </section>
+
+        {/* How It Works (3 simple steps) */}
+        <section className="mx-auto mt-12 max-w-4xl">
+          <h2 className="text-center text-xl font-extrabold text-white sm:text-2xl">
+            Como funciona em 3 passos simples
+          </h2>
+          <div className="mt-5 grid gap-4 sm:grid-cols-3">
+            {[
+              {
+                step: "1",
+                title: "Escolha a foto",
+                desc: "Suba direto da galeria do celular — pode ser foto antiga ou foto de álbum.",
+              },
+              {
+                step: "2",
+                title: "Pague 1x no Pix",
+                desc: "Só R$ 29,90 pagamento único. Sem cadastro longo e sem mensalidade.",
+              },
+              {
+                step: "3",
+                title: "Baixe em 1 minuto",
+                desc: "Receba a foto restaurada em 2x HD + o vídeo animado pronto pro WhatsApp.",
+              },
+            ].map((s) => (
+              <div
+                key={s.step}
+                className="rounded-2xl border border-white/10 bg-stone-900/60 p-5"
+              >
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-amber-400/20 text-sm font-black text-amber-300">
+                  {s.step}
+                </span>
+                <h3 className="mt-3 text-sm font-extrabold text-white">
+                  {s.title}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-stone-400">
+                  {s.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Testimonials */}
+        <section className="mx-auto mt-12 max-w-4xl">
+          <h2 className="text-center text-xl font-extrabold text-white sm:text-2xl">
+            Quem restaurou, emocionou a família
+          </h2>
+          <div className="mt-5 grid gap-4 sm:grid-cols-3">
+            {TESTIMONIALS.map((t) => (
+              <div
+                key={t.name}
+                className="rounded-2xl border border-white/10 bg-stone-900/60 p-5"
+              >
+                <div className="flex gap-0.5 text-amber-400">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="h-3.5 w-3.5 fill-current" />
+                  ))}
+                </div>
+                <p className="mt-3 text-xs leading-relaxed text-stone-200">
+                  &ldquo;{t.text}&rdquo;
+                </p>
+                <p className="mt-3 text-[11px] font-bold text-stone-400">
+                  {t.name} • {t.city}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Quick FAQ */}
+        <section className="mx-auto mt-12 max-w-3xl">
+          <h2 className="text-center text-xl font-extrabold text-white sm:text-2xl">
+            Dúvidas frequentes
+          </h2>
+          <div className="mt-5 space-y-3">
+            {FAQS.map((f) => (
+              <div
+                key={f.q}
+                className="rounded-2xl border border-white/10 bg-stone-900/60 p-4"
+              >
+                <h3 className="flex items-center gap-2 text-sm font-extrabold text-white">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+                  {f.q}
+                </h3>
+                <p className="mt-1.5 pl-6 text-xs leading-relaxed text-stone-400">
+                  {f.a}
+                </p>
+              </div>
+            ))}
+          </div>
         </section>
       </main>
+
+      {/* Mobile Sticky Bottom CTA */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0C0A09]/95 p-3 backdrop-blur-xl sm:hidden">
+        <a
+          href="#restaurar"
+          onClick={(e) => {
+            if (!photoDataUrl) {
+              e.preventDefault();
+              fileRef.current?.click();
+            }
+          }}
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 py-3.5 text-sm font-black text-white shadow-lg"
+        >
+          Restaurar foto + Vídeo ({formatPriceBRL(totalCents)} Pix)
+          <ArrowRight className="h-4 w-4" />
+        </a>
+      </div>
     </div>
   );
 }
