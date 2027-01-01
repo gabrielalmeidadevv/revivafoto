@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
@@ -165,12 +166,20 @@ export default function HomePage() {
               Reviva<span className="text-amber-300">Foto</span>
             </span>
           </div>
-          <a
-            href="#restaurar"
-            className="rounded-full bg-emerald-600 px-4 py-2 text-xs font-black text-white shadow-lg shadow-emerald-600/25 transition hover:bg-emerald-500"
-          >
-            Restaurar agora →
-          </a>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/suporte"
+              className="hidden rounded-full border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-bold text-stone-300 transition hover:bg-white/10 hover:text-white sm:inline-flex"
+            >
+              Suporte &amp; Reembolso
+            </Link>
+            <a
+              href="#restaurar"
+              className="rounded-full bg-emerald-600 px-4 py-2 text-xs font-black text-white shadow-lg shadow-emerald-600/25 transition hover:bg-emerald-500"
+            >
+              Restaurar agora →
+            </a>
+          </div>
         </div>
       </header>
 
@@ -579,6 +588,45 @@ export default function HomePage() {
             ))}
           </div>
         </section>
+
+        {/* 7-Day Guarantee + Signed by juser.dev Footer */}
+        <section className="mx-auto mt-12 max-w-3xl rounded-3xl border border-emerald-500/25 bg-emerald-950/20 p-6 text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/20 text-emerald-400">
+            <ShieldCheck className="h-6 w-6" />
+          </div>
+          <h3 className="mt-3 text-lg font-extrabold text-white">
+            Garantia Blindada de 7 Dias • Dinheiro de Volta em 1 Clique
+          </h3>
+          <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-stone-300">
+            Sua compra é processada com segurança pela <strong>Stripe</strong>.
+            Se você não ficar 100% emocionado com o resultado, pode pedir{" "}
+            <strong>reembolso integral automático em 1 clique</strong> direto na
+            nossa central de suporte, sem burocracia.
+          </p>
+          <Link
+            href="/suporte"
+            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-500/15 px-4 py-2.5 text-xs font-extrabold text-emerald-300 transition hover:bg-emerald-500/25"
+          >
+            <ShieldCheck className="h-4 w-4" />
+            Acessar Central de Suporte &amp; Reembolso
+          </Link>
+        </section>
+
+        <footer className="mx-auto mt-10 max-w-5xl border-t border-white/10 pt-6 text-center text-xs text-stone-400">
+          <p className="font-semibold text-stone-300">
+            RevivaFoto • Assinado e garantido por{" "}
+            <span className="font-extrabold text-amber-300">juser.dev</span>
+          </p>
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-stone-500">
+            <Link href="/suporte" className="hover:text-amber-300 hover:underline">
+              Suporte e Reembolso (7 dias CDC)
+            </Link>
+            <span>•</span>
+            <span>Pagamento 100% seguro via Stripe</span>
+            <span>•</span>
+            <span>gabriel-pontes09@hotmail.com</span>
+          </div>
+        </footer>
       </main>
 
       {/* Mobile Sticky Bottom CTA */}
