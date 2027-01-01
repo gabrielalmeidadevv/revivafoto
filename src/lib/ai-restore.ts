@@ -63,7 +63,7 @@ export async function restorePhotoHD(imageDataUrl: string): Promise<string> {
 
 export async function animatePhoto(restoredImageUrl: string): Promise<string | undefined> {
   const token = process.env.REPLICATE_API_TOKEN;
-  const animateModel = process.env.REPLICATE_ANIMATE_MODEL || "minimax/video-01-live";
+  const animateModel = process.env.REPLICATE_ANIMATE_MODEL || "bytedance/seedance-1-lite";
   if (!token) {
     return undefined;
   }
@@ -76,9 +76,11 @@ export async function animatePhoto(restoredImageUrl: string): Promise<string | u
     },
     body: JSON.stringify({
       input: {
-        first_frame_image: restoredImageUrl,
+        image: restoredImageUrl,
         prompt:
-          "Subtle natural portrait movement, gentle warm smile, soft natural blinking eyes, slight head tilt, preserving exact facial identity, realistic lighting, heartwarming family memory",
+          "Subtle natural portrait movement, gentle warm smile, soft natural blinking eyes, slight head nod, preserving exact facial identity, realistic lighting, heartwarming family memory",
+        duration: 5,
+        resolution: "480p",
       },
     }),
   });
