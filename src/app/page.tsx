@@ -21,6 +21,8 @@ import {
   BUMP_PRICE_CENTS,
   formatPriceBRL,
   MAIN_PRICE_CENTS,
+  PHOTO_ONLY_CENTS,
+  RevivaPlan,
 } from "@/lib/stripe";
 import { trackMetaEvent } from "@/lib/meta-pixel";
 
@@ -94,6 +96,10 @@ export default function HomePage() {
   const fileRef = useRef<HTMLInputElement>(null);
   const demoVideoRef = useRef<HTMLVideoElement>(null);
   const [photoDataUrl, setPhotoDataUrl] = useState<string | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [previewLoading, setPreviewLoading] = useState(false);
+  const [previewAiActive, setPreviewAiActive] = useState(false);
+  const [plan, setPlan] = useState<RevivaPlan>("video");
   const [demoSlider, setDemoSlider] = useState(50);
   const [demoMuted, setDemoMuted] = useState(true);
   const [sliderPos, setSliderPos] = useState(50);
@@ -101,21 +107,42 @@ export default function HomePage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const totalCents = MAIN_PRICE_CENTS + (includeBump ? BUMP_PRICE_CENTS : 0);
+  const baseCents = plan === "video" ? MAIN_PRICE_CENTS : PHOTO_ONLY_CENTS;
+  const totalCents = baseCents + (includeBump ? BUMP_PRICE_CENTS : 0);
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file) return;
     setError(null);
+    setPreviewUrl(null);
+    setPreviewAiActive(false);
     try {
       const compressed = await compressPhoto(file);
       setPhotoDataUrl(compressed);
       trackMetaEvent("ViewContent", {
         content_name: "Photo Uploaded",
-        value: MAIN_PRICE_CENTS / 100,
+        value: baseCents / 100,
         currency: "BRL",
       });
+      // Request real AI HD preview (watermarked) from /api/preview
+      setPreviewLoading(true);
+      try {
+        const res = await fetch("/api/preview", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ photoDataUrl: compressed }),
+        });
+        const data = await res.json();
+        if (res.ok && data.restoredUrl) {
+          setPreviewUrl(data.restoredUrl);
+          setPreviewAiActive(Boolean(data.aiActive));
+        }
+      } catch {
+        // Non-fatal: still allow checkout
+      } finally {
+        setPreviewLoading(false);
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erro ao carregar foto.");
     }
@@ -136,7 +163,12 @@ export default function HomePage() {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ photoDataUrl, includeBump }),
+        body: JSON.stringify({
+          photoDataUrl,
+          restoredPhotoUrl: previewAiActive ? previewUrl : undefined,
+          plan,
+          includeBump,
+        }),
       });
       const data = await res.json();
       if (!res.ok || !data.url) {
@@ -217,10 +249,10 @@ export default function HomePage() {
           <div className="flex flex-col justify-between rounded-3xl border border-stone-200 bg-white p-6 shadow-sm lg:col-span-7">
             <div>
               {/* Clean Price Header */}
-              <div className="mb-5 flex items-center justify-between border-b border-stone-100 pb-4">
+              <div className="mb-4 flex items-center justify-between border-b border-stone-100 pb-4">
                 <div>
                   <p className="text-sm font-extrabold text-slate-900">
-                    Restauração 2x HD + Vídeo Animado
+                    Prévia HD grátis • Libere sem marca d&apos;água
                   </p>
                   <p className="text-xs text-slate-500">
                     Pagamento único • Sem assinatura • Entrega em 60s
@@ -228,12 +260,62 @@ export default function HomePage() {
                 </div>
                 <div className="text-right">
                   <span className="text-2xl font-black text-emerald-700">
-                    {formatPriceBRL(MAIN_PRICE_CENTS)}
+                    {formatPriceBRL(baseCents)}
                   </span>
                   <p className="text-[11px] font-semibold text-slate-400">
                     Pix ou Cartão
                   </p>
                 </div>
+              </div>
+
+              {/* 2-Plan Selector (R$ 9,90 Photo Only vs R$ 19,90 Photo + Video) */}
+              <div className="mb-4 grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setPlan("photo")}
+                  className={`rounded-2xl border p-3 text-left transition ${
+                    plan === "photo"
+                      ? "border-slate-900 bg-slate-900 text-white shadow-sm"
+                      : "border-stone-200 bg-stone-50 text-slate-800 hover:border-stone-300"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-extrabold">Só Foto 2x HD</span>
+                    <span className="text-sm font-black">
+                      {formatPriceBRL(PHOTO_ONLY_CENTS)}
+                    </span>
+                  </div>
+                  <p
+                    className={`mt-1 text-[11px] ${
+                      plan === "photo" ? "text-stone-300" : "text-slate-500"
+                    }`}
+                  >
+                    Foto restaurada sem marca d&apos;água
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setPlan("video")}
+                  className={`relative rounded-2xl border p-3 text-left transition ${
+                    plan === "video"
+                      ? "border-emerald-600 bg-emerald-50/70 text-slate-900 ring-1 ring-emerald-600"
+                      : "border-stone-200 bg-stone-50 text-slate-800 hover:border-stone-300"
+                  }`}
+                >
+                  <span className="absolute -top-2.5 right-2 rounded-full bg-amber-500 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-white">
+                    Mais escolhido
+                  </span>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-extrabold">Foto + Vídeo</span>
+                    <span className="text-sm font-black text-emerald-700">
+                      {formatPriceBRL(MAIN_PRICE_CENTS)}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[11px] text-slate-600">
+                    Foto 2x HD + vídeo sorrindo MP4
+                  </p>
+                </button>
               </div>
 
               <input
@@ -262,18 +344,73 @@ export default function HomePage() {
                 </button>
               ) : (
                 <div className="space-y-3">
-                  <div className="relative overflow-hidden rounded-2xl border border-stone-200 bg-stone-100">
-                    <img
-                      src={photoDataUrl}
-                      alt="Foto enviada"
-                      className="mx-auto max-h-[360px] w-full object-contain bg-stone-950/5"
-                    />
-                    <span className="absolute left-3 top-3 rounded-full bg-emerald-600 px-3 py-1 text-[11px] font-bold text-white shadow">
-                      ✓ Foto pronta para a IA restaurar em 2x HD + Vídeo
-                    </span>
-                  </div>
+                  {previewLoading ? (
+                    <div className="flex flex-col items-center justify-center rounded-2xl border border-stone-200 bg-stone-50 py-14 text-center">
+                      <Loader2 className="h-8 w-8 animate-spin text-amber-600" />
+                      <p className="mt-3 text-sm font-extrabold text-slate-900">
+                        Restaurando sua prévia em HD com IA...
+                      </p>
+                      <p className="mt-1 text-xs text-slate-500">
+                        Leva só alguns segundos (prévia 100% grátis)
+                      </p>
+                    </div>
+                  ) : previewUrl && previewAiActive ? (
+                    <div className="relative aspect-[4/5] max-h-[360px] w-full select-none overflow-hidden rounded-2xl border border-stone-200 bg-stone-100">
+                      <img
+                        src={previewUrl}
+                        alt="Prévia restaurada em HD"
+                        className="pointer-events-none h-full w-full object-contain bg-stone-950/5"
+                      />
+                      <img
+                        src={photoDataUrl}
+                        alt="Original"
+                        className="pointer-events-none absolute inset-0 h-full w-full object-contain bg-stone-950/5"
+                        style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
+                      />
+                      {/* Protective watermark overlay on free preview */}
+                      <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                        <span className="-rotate-25 rounded-xl bg-black/35 px-4 py-1.5 text-lg font-black uppercase tracking-widest text-white/75 backdrop-blur-[1px]">
+                          REVIVAFOTO • PRÉVIA
+                        </span>
+                      </div>
+                      <div
+                        className="pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow"
+                        style={{ left: `${sliderPos}%` }}
+                      />
+                      <span className="absolute left-3 top-3 rounded-full bg-slate-900/80 px-2.5 py-1 text-[10px] font-bold uppercase text-white">
+                        Antes
+                      </span>
+                      <span className="absolute right-3 top-3 rounded-full bg-emerald-600 px-2.5 py-1 text-[10px] font-bold uppercase text-white">
+                        Depois (IA HD)
+                      </span>
+                      <input
+                        type="range"
+                        min={5}
+                        max={95}
+                        value={sliderPos}
+                        onChange={(e) => setSliderPos(Number(e.target.value))}
+                        aria-label="Comparar antes e depois"
+                        className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+                      />
+                    </div>
+                  ) : (
+                    <div className="relative overflow-hidden rounded-2xl border border-stone-200 bg-stone-100">
+                      <img
+                        src={photoDataUrl}
+                        alt="Foto enviada"
+                        className="mx-auto max-h-[360px] w-full bg-stone-950/5 object-contain"
+                      />
+                      <span className="absolute left-3 top-3 rounded-full bg-emerald-600 px-3 py-1 text-[11px] font-bold text-white shadow">
+                        ✓ Foto pronta para a IA restaurar em 2x HD
+                      </span>
+                    </div>
+                  )}
                   <div className="flex items-center justify-between text-xs text-slate-500">
-                    <span>A IA processa sua foto real assim que o Pix confirma</span>
+                    <span>
+                      {previewAiActive
+                        ? "Arraste na foto para comparar • Pague no Pix para baixar sem marca d'água"
+                        : "A IA processa sua foto real assim que o Pix confirma"}
+                    </span>
                     <button
                       type="button"
                       onClick={() => fileRef.current?.click()}

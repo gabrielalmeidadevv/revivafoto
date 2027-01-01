@@ -15,11 +15,11 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Pedido não encontrado." }, { status: 404 });
     }
 
-    // Already completed! Return cached result immediately
     if (job.paid && job.status === "done") {
       return NextResponse.json({
         paid: true,
         status: job.status,
+        plan: job.plan,
         originalPhotoDataUrl: job.originalPhotoDataUrl,
         restoredPhotoUrl: job.restoredPhotoUrl,
         animatedVideoUrl: job.animatedVideoUrl,
@@ -37,7 +37,6 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // Mark paid & run AI pipeline (only runs AFTER Pix/Card is confirmed!)
     job.paid = true;
     job.stripeSessionId = session.id;
     job.customerEmail = session.customer_details?.email || undefined;
@@ -45,8 +44,10 @@ export async function POST(req: NextRequest) {
     saveJob(job);
 
     try {
-      const restoredUrl = await restorePhotoHD(job.originalPhotoDataUrl);
-      const videoUrl = await animatePhoto(restoredUrl);
+      const restoredUrl =
+        job.restoredPhotoUrl || (await restorePhotoHD(job.originalPhotoDataUrl));
+      const videoUrl =
+        job.plan === "video" ? await animatePhoto(restoredUrl) : undefined;
       job.restoredPhotoUrl = restoredUrl;
       job.animatedVideoUrl = videoUrl;
       job.status = "done";
@@ -65,6 +66,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       paid: true,
       status: job.status,
+      plan: job.plan,
       originalPhotoDataUrl: job.originalPhotoDataUrl,
       restoredPhotoUrl: job.restoredPhotoUrl,
       animatedVideoUrl: job.animatedVideoUrl,

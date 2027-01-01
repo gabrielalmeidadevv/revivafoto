@@ -1,8 +1,11 @@
 import Stripe from "stripe";
 
-export const MAIN_PRICE_CENTS = 2990; // R$ 29,90 (pagamento único)
-export const MAIN_ORIGINAL_PRICE_LABEL = "R$ 79,90";
-export const BUMP_PRICE_CENTS = 990; // +R$ 9,90 (Pack +2 fotos extras)
+export const PHOTO_ONLY_CENTS = 990; // R$ 9,90 (Só Foto 2x HD sem marca d'água)
+export const MAIN_PRICE_CENTS = 1990; // R$ 19,90 (Foto 2x HD + Vídeo Sorrindo MP4)
+export const MAIN_ORIGINAL_PRICE_LABEL = "R$ 49,90";
+export const BUMP_PRICE_CENTS = 990; // +R$ 9,90 (Pack Família +2 fotos extras)
+
+export type RevivaPlan = "photo" | "video";
 
 export function formatPriceBRL(cents: number): string {
   return (cents / 100).toLocaleString("pt-BR", {

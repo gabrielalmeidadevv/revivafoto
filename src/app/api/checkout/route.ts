@@ -1,12 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
-import { BUMP_PRICE_CENTS, getStripe, MAIN_PRICE_CENTS } from "@/lib/stripe";
+import {
+  BUMP_PRICE_CENTS,
+  getStripe,
+  MAIN_PRICE_CENTS,
+  PHOTO_ONLY_CENTS,
+  RevivaPlan,
+} from "@/lib/stripe";
 import { saveJob } from "@/lib/job-store";
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const photoDataUrl = typeof body.photoDataUrl === "string" ? body.photoDataUrl : "";
+    const photoDataUrl =
+      typeof body.photoDataUrl === "string" ? body.photoDataUrl : "";
+    const restoredPhotoUrl =
+      typeof body.restoredPhotoUrl === "string" ? body.restoredPhotoUrl : undefined;
+    const plan: RevivaPlan = body.plan === "photo" ? "photo" : "video";
     const includeBump = Boolean(body.includeBump);
 
     if (!photoDataUrl.startsWith("data:image/")) {
@@ -21,8 +31,10 @@ export async function POST(req: NextRequest) {
       id: jobId,
       createdAt: new Date().toISOString(),
       paid: false,
+      plan,
       includeBump,
       originalPhotoDataUrl: photoDataUrl,
+      restoredPhotoUrl,
       status: "preview",
     });
 
@@ -31,16 +43,20 @@ export async function POST(req: NextRequest) {
       process.env.NEXT_PUBLIC_APP_URL ||
       "http://localhost:3000";
 
+    const isVideo = plan === "video";
     const lineItems = [
       {
         price_data: {
           currency: "brl",
           product_data: {
-            name: "RevivaFoto — Restauração HD + Vídeo Animado",
-            description:
-              "Foto antiga restaurada em alta definição + vídeo realista da pessoa sorrindo e piscando. Pagamento único.",
+            name: isVideo
+              ? "RevivaFoto — Foto 2x HD + Vídeo Sorrindo MP4"
+              : "RevivaFoto — Foto Restaurada 2x HD (Sem Marca d'Água)",
+            description: isVideo
+              ? "Foto antiga restaurada em alta definição sem marca d'água + vídeo realista da pessoa sorrindo e piscando."
+              : "Foto antiga restaurada em alta definição pronta para baixar sem marca d'água.",
           },
-          unit_amount: MAIN_PRICE_CENTS,
+          unit_amount: isVideo ? MAIN_PRICE_CENTS : PHOTO_ONLY_CENTS,
         },
         quantity: 1,
       },
@@ -52,7 +68,8 @@ export async function POST(req: NextRequest) {
           currency: "brl",
           product_data: {
             name: "Pack Família — +2 Fotos Extras Restauradas em HD",
-            description: "Crédito para restaurar mais 2 fotos antigas em alta definição.",
+            description:
+              "Crédito para restaurar mais 2 fotos antigas em alta definição.",
           },
           unit_amount: BUMP_PRICE_CENTS,
         },
@@ -66,6 +83,7 @@ export async function POST(req: NextRequest) {
       line_items: lineItems,
       metadata: {
         jobId,
+        plan,
         includeBump: includeBump ? "1" : "0",
       },
       success_url: `${origin}/resultado/${jobId}?session_id={CHECKOUT_SESSION_ID}`,

@@ -1,10 +1,12 @@
 import fs from "fs";
 import path from "path";
+import type { RevivaPlan } from "./stripe";
 
 export type RestoreJob = {
   id: string;
   createdAt: string;
   paid: boolean;
+  plan: RevivaPlan;
   includeBump: boolean;
   stripeSessionId?: string;
   customerEmail?: string;
