@@ -37,7 +37,7 @@ export default function RootLayout({
       lang="pt-BR"
       className={`${jakarta.variable} ${playfair.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#0C0A09] text-stone-100 font-sans selection:bg-amber-500 selection:text-stone-950">
+      <body className="min-h-full bg-[#FAF9F6] text-slate-900 font-sans selection:bg-amber-400 selection:text-slate-950">
         <Script id="meta-pixel" strategy="afterInteractive">
           {`!function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
