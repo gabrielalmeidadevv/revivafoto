@@ -203,8 +203,8 @@ export default function HomePage() {
           <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
             Envie qualquer foto antiga, borrada ou fotografada de álbum. Nossa IA
             restaura em <strong>Alta Definição</strong> e cria um{" "}
-            <strong>vídeo realista</strong> da pessoa sorrindo — pagamento único,
-            sem assinatura.
+            <strong>vídeo realista</strong> da pessoa sorrindo, com pagamento único
+            e sem assinatura.
           </p>
         </div>
 
@@ -311,7 +311,7 @@ export default function HomePage() {
                 />
                 <div className="text-xs">
                   <p className="font-bold text-slate-900">
-                    Adicionar Pack Família (+2 fotos extras em HD) —{" "}
+                    Adicionar Pack Família (+2 fotos extras em HD) por{" "}
                     <span className="text-emerald-700">
                       +{formatPriceBRL(BUMP_PRICE_CENTS)}
                     </span>
@@ -478,7 +478,7 @@ export default function HomePage() {
               {
                 step: "1",
                 title: "Escolha a foto",
-                desc: "Suba direto da galeria do celular — pode ser foto antiga ou foto de álbum.",
+                desc: "Suba direto da galeria do celular, pode ser foto antiga ou foto de álbum.",
               },
               {
                 step: "2",
