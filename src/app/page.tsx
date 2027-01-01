@@ -76,7 +76,7 @@ const TESTIMONIALS = [
 const FAQS = [
   {
     q: "Tem mensalidade ou assinatura?",
-    a: "Não. Você paga uma única vez (R$ 29,90 no Pix ou Cartão) e baixa sua foto em Alta Definição + vídeo MP4 para sempre.",
+    a: "Não. Você paga uma única vez (R$ 9,90 só a foto HD ou R$ 19,90 com vídeo sorrindo, no Pix ou Cartão) e baixa para sempre.",
   },
   {
     q: "Funciona com foto de álbum tirada pelo celular?",
@@ -620,7 +620,7 @@ export default function HomePage() {
               {
                 step: "2",
                 title: "Pague 1x no Pix",
-                desc: "Só R$ 29,90 pagamento único. Sem cadastro longo e sem mensalidade.",
+                desc: "A partir de R$ 9,90 pagamento único. Sem cadastro longo e sem mensalidade.",
               },
               {
                 step: "3",
