@@ -261,51 +261,18 @@ export default function HomePage() {
                 </button>
               ) : (
                 <div className="space-y-3">
-                  <div className="relative aspect-[4/5] max-h-[360px] w-full overflow-hidden rounded-2xl border border-stone-200 bg-stone-100">
+                  <div className="relative overflow-hidden rounded-2xl border border-stone-200 bg-stone-100">
                     <img
                       src={photoDataUrl}
-                      alt="Prévia restaurada"
-                      className="h-full w-full object-cover"
-                      style={{
-                        filter: "contrast(1.12) saturate(1.18) brightness(1.04)",
-                      }}
+                      alt="Foto enviada"
+                      className="mx-auto max-h-[360px] w-full object-contain bg-stone-950/5"
                     />
-                    <div
-                      className="absolute inset-0 overflow-hidden"
-                      style={{ width: `${sliderPos}%` }}
-                    >
-                      <img
-                        src={photoDataUrl}
-                        alt="Original"
-                        className="h-full w-full max-w-none object-cover"
-                        style={{
-                          width: "100%",
-                          filter: "sepia(0.35) contrast(0.9) blur(0.6px)",
-                        }}
-                      />
-                    </div>
-                    <div
-                      className="pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow"
-                      style={{ left: `${sliderPos}%` }}
-                    />
-                    <span className="absolute left-3 top-3 rounded-full bg-slate-900/80 px-2.5 py-1 text-[10px] font-bold uppercase text-white">
-                      Sua foto
+                    <span className="absolute left-3 top-3 rounded-full bg-emerald-600 px-3 py-1 text-[11px] font-bold text-white shadow">
+                      ✓ Foto pronta para a IA restaurar em 2x HD + Vídeo
                     </span>
-                    <span className="absolute right-3 top-3 rounded-full bg-emerald-600 px-2.5 py-1 text-[10px] font-bold uppercase text-white">
-                      Prévia HD
-                    </span>
-                    <input
-                      type="range"
-                      min={5}
-                      max={95}
-                      value={sliderPos}
-                      onChange={(e) => setSliderPos(Number(e.target.value))}
-                      aria-label="Comparar antes e depois"
-                      className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
-                    />
                   </div>
                   <div className="flex items-center justify-between text-xs text-slate-500">
-                    <span>Arraste na foto para comparar</span>
+                    <span>A IA processa sua foto real assim que o Pix confirma</span>
                     <button
                       type="button"
                       onClick={() => fileRef.current?.click()}
@@ -469,20 +436,15 @@ export default function HomePage() {
               className="h-full w-full object-cover"
               style={{ filter: "contrast(1.12) saturate(1.18) brightness(1.04)" }}
             />
-            <div
-              className="absolute inset-0 overflow-hidden"
-              style={{ width: `${demoSlider}%` }}
-            >
-              <img
-                src="/demo-couple.jpg"
-                alt="Exemplo foto antiga"
-                className="h-full w-full max-w-none object-cover"
-                style={{
-                  width: "100%",
-                  filter: "sepia(0.85) contrast(0.82) brightness(0.9) blur(2.5px)",
-                }}
-              />
-            </div>
+            <img
+              src="/demo-couple.jpg"
+              alt="Exemplo foto antiga"
+              className="absolute inset-0 h-full w-full object-cover"
+              style={{
+                clipPath: `inset(0 ${100 - demoSlider}% 0 0)`,
+                filter: "sepia(0.85) contrast(0.82) brightness(0.9) blur(2.5px)",
+              }}
+            />
             <div
               className="pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow"
               style={{ left: `${demoSlider}%` }}
