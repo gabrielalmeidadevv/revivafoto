@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
+  ExternalLink,
   Loader2,
   Lock,
   ShieldCheck,
@@ -581,12 +582,23 @@ export default function HomePage() {
           </Link>
         </section>
 
-        <footer className="mx-auto mt-10 max-w-5xl border-t border-stone-200 pt-6 text-center text-xs text-slate-500">
-          <p className="font-semibold text-slate-700">
-            RevivaFoto • Desenvolvido e garantido por{" "}
-            <span className="font-extrabold text-slate-900">juser.dev</span>
-          </p>
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-slate-500">
+        <footer className="mx-auto mt-10 flex max-w-5xl flex-col items-center border-t border-stone-200 pt-8 text-center text-xs text-slate-500">
+          <a
+            href="https://juser.dev"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-3 rounded-xl border border-white/10 bg-[#0E0E11] px-4 py-2.5 text-sm text-stone-300 shadow-sm transition hover:border-purple-500/40 hover:bg-[#141419]"
+          >
+            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-black font-mono text-xs font-black text-white ring-1 ring-white/10">
+              J<span className="text-purple-500">.</span>
+            </span>
+            <span>
+              Desenvolvido por{" "}
+              <strong className="font-mono font-bold text-white">juser.dev</strong>
+            </span>
+            <ExternalLink className="h-3.5 w-3.5 text-purple-400" />
+          </a>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-slate-500">
             <Link href="/suporte" className="hover:text-slate-900 hover:underline">
               Suporte e Reembolso (7 dias CDC)
             </Link>
