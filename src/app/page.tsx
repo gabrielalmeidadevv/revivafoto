@@ -99,7 +99,7 @@ export default function HomePage() {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [previewLoading, setPreviewLoading] = useState(false);
   const [previewAiActive, setPreviewAiActive] = useState(false);
-  const [plan, setPlan] = useState<RevivaPlan>("video");
+  const [plan, setPlan] = useState<RevivaPlan>("photo");
   const [demoSlider, setDemoSlider] = useState(50);
   const [demoMuted, setDemoMuted] = useState(true);
   const [sliderPos, setSliderPos] = useState(50);
@@ -367,11 +367,16 @@ export default function HomePage() {
                         className="pointer-events-none absolute inset-0 h-full w-full object-contain bg-stone-950/5"
                         style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
                       />
-                      {/* Protective watermark overlay on free preview */}
-                      <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                        <span className="-rotate-25 rounded-xl bg-black/35 px-4 py-1.5 text-lg font-black uppercase tracking-widest text-white/75 backdrop-blur-[1px]">
-                          REVIVAFOTO • PRÉVIA
-                        </span>
+                      {/* Protective tiled diagonal watermark grid on free preview (prevents screenshot theft) */}
+                      <div className="pointer-events-none absolute inset-0 grid grid-cols-2 grid-rows-3 place-items-center overflow-hidden opacity-75">
+                        {[...Array(6)].map((_, idx) => (
+                          <span
+                            key={idx}
+                            className="-rotate-25 select-none rounded-lg bg-black/30 px-3 py-1 text-xs font-black uppercase tracking-widest text-white/85 backdrop-blur-[1px]"
+                          >
+                            REVIVAFOTO • PRÉVIA
+                          </span>
+                        ))}
                       </div>
                       <div
                         className="pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow"
@@ -481,8 +486,10 @@ export default function HomePage() {
                 ) : (
                   <>
                     {photoDataUrl
-                      ? `Restaurar + Animar por ${formatPriceBRL(totalCents)} no Pix`
-                      : "Escolher foto para restaurar agora"}
+                      ? plan === "video"
+                        ? `Liberar Foto HD + Vídeo por ${formatPriceBRL(totalCents)} no Pix`
+                        : `Liberar Foto 2x HD sem marca d'água por ${formatPriceBRL(totalCents)} no Pix`
+                      : "Escolher foto para restaurar grátis agora"}
                     <ArrowRight className="h-5 w-5" />
                   </>
                 )}
